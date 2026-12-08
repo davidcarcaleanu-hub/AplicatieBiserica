@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primul proiect Vite /title>
+        <style>
+            @import "tailwindcss";
+        </style>
+</head>
+
+<body class="p-8">
+    <h1 class="text-3xl font-bold underline">
+        Hello world! <i class="bi bi-1-circle-fill text-sky-600">
+    </h1>
+    <p id="result" class="mt-4 text-lg"> </p>
+    <script type="module">
+        import "bootstrap-icons/font/bootstrap-icons.css"
+        import { calcSum } from "./sum.js"
+        document.getElementById("result").textContent = `2 + 4 = ${calcSum(2, 4)}`
+    </script>
+
+</body>
+
+</html>
