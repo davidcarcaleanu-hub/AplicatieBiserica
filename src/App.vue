@@ -1,11 +1,9 @@
 <script setup></script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+    <main class="flex min-h-screen items-center justify-center bg-slate-100 p-4">
+        <RouterView />
+    </main>
 </template>
 
 <style scoped></style>
