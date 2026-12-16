@@ -37,7 +37,7 @@ jobs:
       - name: Enable Corepack
         run: corepack enable
       - name: Install dependencies
-        run: yarn install --immutable --force
+        run: yarn install --immutable --check-cache
       - name: Build
         run: yarn build
       - name: Setup Pages
