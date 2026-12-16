@@ -1,13 +1,141 @@
 <script setup>
-import { ref } from "vue"
+import { ref, watch } from "vue"
 import { useRouter } from "vue-router"
 import { pastorDashboardContent as content } from "../content/pastorDashboard.js"
+import PastorDailyVerse from "../components/PastorDailyVerse.vue"
+import PastorDepartmentList from "../components/PastorDepartmentList.vue"
+import PastorEventList from "../components/PastorEventList.vue"
+import PastorMemberList from "../components/PastorMemberList.vue"
+import PastorRecentActivity from "../components/PastorRecentActivity.vue"
 
 const router = useRouter()
 const selectedButtonId = ref("")
+const storageKey = "pastor-dashboard-lists"
+const storageError = ref("")
+
+function initialLists() {
+    return {
+        events: content.events.map((event) => ({ ...event })),
+        activities: content.activities.map((activity) => ({ ...activity })),
+        members: content.members.map((member) => ({ ...member })),
+        departments: content.departments.map((department) => ({ ...department })),
+        dailyVerses: [],
+    }
+}
+
+function isValidList(items, fields) {
+    return (
+        Array.isArray(items) &&
+        items.every(
+            (item) =>
+                item &&
+                typeof item === "object" &&
+                typeof item.id === "string" &&
+                fields.every((field) => typeof item[field] === "string"),
+        )
+    )
+}
+
+function isValidSavedLists(value) {
+    return (
+        value &&
+        typeof value === "object" &&
+        isValidList(value.events, ["day", "month", "title", "time", "location"]) &&
+        isValidList(value.activities, ["text", "time"]) &&
+        isValidList(value.members, ["name"]) &&
+        (value.departments === undefined || isValidList(value.departments, ["name"])) &&
+        (value.dailyVerses === undefined || isValidDailyVerses(value.dailyVerses))
+    )
+}
+
+function isValidDailyVerses(verses) {
+    return (
+        isValidList(verses, ["date", "text", "reference"]) &&
+        verses.every((verse) => /^\d{4}-\d{2}-\d{2}$/.test(verse.date)) &&
+        new Set(verses.map((verse) => verse.date)).size === verses.length
+    )
+}
+
+function loadLists() {
+    try {
+        const savedLists = window.localStorage.getItem(storageKey)
+        if (savedLists === null) return initialLists()
+
+        const parsedLists = JSON.parse(savedLists)
+        if (!isValidSavedLists(parsedLists)) {
+            throw new Error("Structura listelor salvate este invalidă.")
+        }
+
+        return {
+            ...parsedLists,
+            departments:
+                parsedLists.departments ?? content.departments.map((department) => ({ ...department })),
+            dailyVerses: parsedLists.dailyVerses ?? [],
+        }
+    } catch (error) {
+        console.error("Nu s-au putut încărca listele pastorului.", error)
+        storageError.value = "Listele salvate nu au putut fi citite. Datele nu au fost modificate."
+        return null
+    }
+}
+
+const lists = ref(loadLists())
+
+watch(
+    lists,
+    (value) => {
+        if (!value || storageError.value) return
+
+        try {
+            window.localStorage.setItem(storageKey, JSON.stringify(value))
+        } catch (error) {
+            console.error("Nu s-au putut salva listele pastorului.", error)
+            storageError.value = "Modificările nu au putut fi salvate în acest browser."
+        }
+    },
+    { deep: true },
+)
 
 function selectButton(buttonId) {
     selectedButtonId.value = buttonId
+}
+
+function addListItem(listName, item) {
+    if (!lists.value) return
+    lists.value[listName].push({
+        ...item,
+        id: `${listName}-${window.crypto.randomUUID()}`,
+    })
+}
+
+function updateListItem(listName, { id, changes }) {
+    if (!lists.value) return
+    lists.value[listName] = lists.value[listName].map((item) =>
+        item.id === id ? { ...item, ...changes, id } : item,
+    )
+}
+
+function deleteListItem(listName, id) {
+    if (!lists.value) return
+    lists.value[listName] = lists.value[listName].filter((item) => item.id !== id)
+}
+
+function addDailyVerse(verse) {
+    if (!lists.value) return
+
+    const existingVerse = lists.value.dailyVerses.find((item) => item.date === verse.date)
+    if (existingVerse) {
+        updateListItem("dailyVerses", {
+            id: existingVerse.id,
+            changes: { text: verse.text, reference: verse.reference },
+        })
+        return
+    }
+
+    lists.value.dailyVerses.push({
+        ...verse,
+        id: `daily-verse-${window.crypto.randomUUID()}`,
+    })
 }
 
 function returnToWelcome() {
@@ -146,125 +274,67 @@ function returnToWelcome() {
                         <div class="mt-2 h-0.5 w-16 bg-[#c99b54]" aria-hidden="true"></div>
                     </div>
 
-                    <section
-                        class="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4"
-                        aria-label="Statistici pastorale"
+                    <p
+                        v-if="storageError"
+                        class="rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800"
+                        role="alert"
                     >
-                        <article
-                            v-for="stat in content.statistics"
-                            :key="stat.label"
-                            class="min-w-0 rounded-[20px] border-2 border-[#eee4d8] bg-[#fffdfa] px-3 py-3"
-                        >
-                            <div class="flex items-center gap-2">
-                                <i class="bi text-[18px]" :class="stat.icon" aria-hidden="true"></i>
-                                <strong class="text-[19px]">{{ stat.value }}</strong>
-                            </div>
-                            <p class="mb-0 mt-2 break-words text-center text-[11px] sm:text-[12px]">
-                                {{ stat.label }}
-                            </p>
-                        </article>
-                    </section>
-
-                    <div class="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-                        <section
-                            class="min-w-0 rounded-[25px] border-2 border-[#eee4d8] bg-[#fffdfa] p-3 sm:p-4"
-                            aria-labelledby="pastor-events-heading"
-                        >
-                            <h2
-                                id="pastor-events-heading"
-                                class="mb-2 mt-0 border-l-[3px] border-[#c99b54] pl-2.5 text-[17px]"
-                            >
-                                {{ content.eventsHeading }}
-                            </h2>
-                            <div class="grid gap-2">
-                                <article
-                                    v-for="event in content.events"
-                                    :key="event.title"
-                                    class="flex min-w-0 items-center gap-3"
-                                >
-                                    <div
-                                        class="flex min-h-[52px] min-w-[46px] flex-col items-center justify-center rounded-lg bg-[#f3e5ce] text-center"
-                                    >
-                                        <span class="text-[18px] leading-none">{{ event.day }}</span>
-                                        <span class="mt-1 text-[9px]">{{ event.month }}</span>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <h3 class="m-0 break-words text-[13px]">{{ event.title }}</h3>
-                                        <div class="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 text-[10px]">
-                                            <span class="flex items-center gap-1">
-                                                <i class="bi bi-clock" aria-hidden="true"></i>
-                                                {{ event.time }}
-                                            </span>
-                                            <span class="flex items-center gap-1">
-                                                <i class="bi bi-geo-alt" aria-hidden="true"></i>
-                                                {{ event.location }}
-                                            </span>
-                                        </div>
-                                    </div>
-                                </article>
-                            </div>
-                        </section>
-
-                        <section
-                            class="flex min-w-0 flex-col rounded-[25px] border-2 border-[#eee4d8] bg-[#fffdfa] p-3 sm:p-4"
-                            aria-labelledby="pastor-activity-heading"
-                        >
-                            <div class="mb-2 flex items-center justify-between gap-2">
-                                <h2
-                                    id="pastor-activity-heading"
-                                    class="m-0 border-l-[3px] border-[#c99b54] pl-2.5 text-[17px]"
-                                >
-                                    {{ content.activityHeading }}
-                                </h2>
-                                <button
-                                    class="cursor-pointer whitespace-nowrap rounded-md border-2 bg-transparent px-1 py-1 text-[9px] font-[inherit] text-[#a87942] transition-colors hover:bg-[#c08e4b] active:bg-[#b17a2b]"
-                                    :class="
-                                        selectedButtonId === 'view-all-activity'
-                                            ? 'border-[#a87942] bg-[#edca93]'
-                                            : 'border-transparent'
-                                    "
-                                    :aria-pressed="selectedButtonId === 'view-all-activity'"
-                                    type="button"
-                                    @click="selectButton('view-all-activity')"
-                                >
-                                    Vezi toate →
-                                </button>
-                            </div>
-                            <ul class="mb-3 mt-0 grid gap-2 p-0">
-                                <li
-                                    v-for="activity in content.activities"
-                                    :key="activity.text"
-                                    class="flex min-w-0 items-start justify-between gap-2 text-[11px]"
-                                >
-                                    <span class="flex min-w-0 items-start gap-2">
-                                        <i class="bi bi-circle-fill mt-1 text-[8px] text-[#24414b]" aria-hidden="true"></i>
-                                        <span>{{ activity.text }}</span>
-                                    </span>
-                                    <span class="shrink-0 text-[9px] text-[#7b8587]">
-                                        {{ activity.time }}
-                                    </span>
-                                </li>
-                            </ul>
-
-                            <div class="mt-auto grid grid-cols-2 gap-1.5">
-                                <button
-                                    v-for="shortcut in content.shortcuts"
-                                    :key="shortcut.id"
-                                    class="flex min-h-9 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg border-2 bg-transparent px-1 py-1 text-center font-[inherit] text-[10px] leading-tight transition-colors hover:bg-[#c08e4b] active:bg-[#b17a2b]"
-                                    :class="
-                                        selectedButtonId === `shortcut-${shortcut.id}`
-                                            ? 'border-[#a87942] bg-[#edca93]'
-                                            : 'border-transparent'
-                                    "
-                                    :aria-pressed="selectedButtonId === `shortcut-${shortcut.id}`"
-                                    type="button"
-                                    @click="selectButton(`shortcut-${shortcut.id}`)"
-                                >
-                                    <i class="bi text-[15px]" :class="shortcut.icon" aria-hidden="true"></i>
-                                    {{ shortcut.label }}
-                                </button>
-                            </div>
-                        </section>
+                        {{ storageError }}
+                    </p>
+                    <div
+                        v-else
+                        class="grid min-w-0 grid-cols-1 items-stretch gap-3 md:grid-cols-2 xl:grid-cols-6"
+                    >
+                        <PastorEventList
+                            class="xl:col-span-2"
+                            :heading="content.eventsHeading"
+                            :events="lists.events"
+                            :selected-id="selectedButtonId"
+                            @add="addListItem('events', $event)"
+                            @update="updateListItem('events', $event)"
+                            @delete="deleteListItem('events', $event)"
+                            @select="selectButton"
+                        />
+                        <PastorRecentActivity
+                            class="xl:col-span-2"
+                            :heading="content.activityHeading"
+                            :activities="lists.activities"
+                            :shortcuts="content.shortcuts"
+                            :selected-id="selectedButtonId"
+                            @add="addListItem('activities', $event)"
+                            @update="updateListItem('activities', $event)"
+                            @delete="deleteListItem('activities', $event)"
+                            @select="selectButton"
+                            @select-view-all="selectButton('view-all-activity')"
+                        />
+                        <PastorMemberList
+                            class="xl:col-span-2"
+                            :heading="content.membersHeading"
+                            :members="lists.members"
+                            :selected-id="selectedButtonId"
+                            @add="addListItem('members', $event)"
+                            @update="updateListItem('members', $event)"
+                            @delete="deleteListItem('members', $event)"
+                            @select="selectButton"
+                        />
+                        <PastorDepartmentList
+                            class="xl:col-span-3"
+                            :heading="content.departmentsHeading"
+                            :departments="lists.departments"
+                            :selected-id="selectedButtonId"
+                            @add="addListItem('departments', $event)"
+                            @update="updateListItem('departments', $event)"
+                            @delete="deleteListItem('departments', $event)"
+                            @select="selectButton"
+                        />
+                        <PastorDailyVerse
+                            class="md:col-span-2 xl:col-span-3"
+                            :heading="content.dailyVerseHeading"
+                            :verses="lists.dailyVerses"
+                            @add="addDailyVerse"
+                            @update="updateListItem('dailyVerses', $event)"
+                            @delete="deleteListItem('dailyVerses', $event)"
+                        />
                     </div>
                 </section>
             </div>

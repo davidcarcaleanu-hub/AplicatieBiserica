@@ -23,15 +23,10 @@ export const pastorDashboardContent = {
     },
     greeting: "Bine ați venit, Pop Daniel!",
     welcomeMessage: "Domnul să vă binecuvânteze în lucrarea Sa!",
-    statistics: [
-        { value: "124", label: "Membri activi", icon: "bi-people" },
-        { value: "3", label: "Evenimente viitoare", icon: "bi-calendar-event" },
-        { value: "2", label: "Cereri noi de înscriere", icon: "bi-envelope" },
-        { value: "12", label: "Predici disponibile", icon: "bi-book" },
-    ],
     eventsHeading: "Următoarele evenimente",
     events: [
         {
+            id: "event-youth-conference",
             day: "25",
             month: "MAI",
             title: "Conferința de tineret",
@@ -39,6 +34,7 @@ export const pastorDashboardContent = {
             location: "NewlifeChurch",
         },
         {
+            id: "event-pentecost-service",
             day: "01",
             month: "IUN",
             title: "Serviciu special de Rusalii",
@@ -46,6 +42,7 @@ export const pastorDashboardContent = {
             location: "NewlifeChurch",
         },
         {
+            id: "event-leaders-meeting",
             day: "08",
             month: "IUN",
             title: "Întâlnire cu liderii",
@@ -55,10 +52,24 @@ export const pastorDashboardContent = {
     ],
     activityHeading: "Activitate recentă",
     activities: [
-        { text: "3 noi membri au fost adăugați", time: "acum 2 ore" },
-        { text: "Un eveniment a fost actualizat", time: "acum 3 ore" },
-        { text: "O cerere de înscriere nouă", time: "ieri, 19:45" },
+        { id: "activity-members-added", text: "3 noi membri au fost adăugați", time: "acum 2 ore" },
+        { id: "activity-event-updated", text: "Un eveniment a fost actualizat", time: "acum 3 ore" },
+        { id: "activity-new-request", text: "O cerere de înscriere nouă", time: "ieri, 19:45" },
     ],
+    membersHeading: "Lista membrilor",
+    members: [
+        { id: "member-ana-ionescu", name: "Ana Ionescu" },
+        { id: "member-mihai-radu", name: "Mihai Radu" },
+        { id: "member-elena-dumitru", name: "Elena Dumitru" },
+    ],
+    departmentsHeading: "Departamente",
+    departments: [
+        { id: "department-worship", name: "Închinare" },
+        { id: "department-youth", name: "Tineret" },
+        { id: "department-children", name: "Copii" },
+        { id: "department-media", name: "Media" },
+    ],
+    dailyVerseHeading: "Versetul zilei",
     shortcuts: [
         { id: "manage-members", label: "Gestionare membri", icon: "bi-people" },
         { id: "create-event", label: "Creare eveniment", icon: "bi-calendar-plus" },

@@ -14,6 +14,30 @@ one that replaces them.
 
 ## Entries
 
+## 2026-12-16: Pastor statistics cards
+
+- Decision: Temporarily remove the four static statistic cards from the pastor dashboard without replacement, superseding the earlier requirement to display those values.
+- Why: The figures do not update when dashboard data changes and could misrepresent current counts; the trade-off is that the dashboard has no statistics overview until dynamic values are implemented.
+- Rejected: Keeping the static cards or replacing them with other content, because the user requested no cards or substitute content for now.
+
+## 2026-12-16: Date-specific pastor verses
+
+- Decision: The daily-verse component manages at most one manually entered verse per selected date, supports add, edit, and delete, and persists entries in localStorage; this replaces the daily-verse behavior in “Pastor departments and verse” while leaving its department decision unchanged.
+- Why: Verses can be prepared for a chosen day and remain available after relogging; the trade-off is browser-local storage and manual entry.
+- Rejected: Keeping one static, visually selectable verse in configuration, because it does not support a verse for each date.
+
+## 2026-12-16: Pastor departments and verse
+
+- Decision: The pastor dashboard's department list supports add, edit, and delete in localStorage, while the daily verse is configurable content with visual-only selection.
+- Why: This keeps department management consistent with the existing lists and makes the verse easy to replace; the trade-off is browser-local storage and no automatic verse rotation.
+- Rejected: Display-only departments and an editable verse UI, because the first is inconsistent with the other lists and the second adds unrequested administration.
+
+## 2026-12-16: Pastor list persistence
+
+- Decision: The pastor dashboard's event, recent-activity, and member lists support add, edit, and delete operations and persist in the current browser's localStorage.
+- Why: This keeps requested changes after leaving and reopening the dashboard; the trade-off is no cross-device synchronization or real-authentication protection.
+- Rejected: Reloading the static demo lists on every visit, because it would discard the requested changes.
+
 ## 2026-12-16: Pastor profile name
 
 - Decision: The pastor dashboard displays “Pop Daniel” as the fictional profile name instead of “Pastor Daniel”.
