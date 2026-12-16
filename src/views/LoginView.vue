@@ -1,91 +1,213 @@
 <script setup>
+import { ref } from "vue"
 import { useRouter } from "vue-router"
+
 const router = useRouter()
 
-import { ref } from "vue"
-// import Ceas from "./Ceas.vue"
+const roles = [
+    { id: "visitor", label: "Vizitator" },
+    { id: "member", label: "Membru" },
+    { id: "leadership", label: "Echipa de conducere" },
+]
 
-const CREDENTIALS = {
-    email: "admin@emanuel.ro",
-    password: "1234",
-}
+const selectedRole = ref("visitor")
 
-const title = "Task List"
+function selectRole(roleId) {
+    selectedRole.value = roleId
 
-const isAuthenticate = ref(false)
-const email = ref("")
-const password = ref("")
-
-// function login() {
-//     alert("Login clicked!")
-// }
-function login(event) {
-    event.preventDefault()
-    if (!validation()) return
-
-    if (email.value === CREDENTIALS.email && password.value === CREDENTIALS.password) {
-        isAuthenticate.value = true
-        router.push("/tasks")
-    } else {
-        error.value = "E-mail sau parolă incorecte."
-        isAuthenticate.value = false
+    if (roleId === "visitor") {
+        router.push("/visitor")
     }
 }
-
-function writeEmail(event) {
-    email.value = event.target.value
-}
-
-const showPassword = ref(false)
-
-const error = ref("")
-
-function validation() {
-    if (email.value === "" || password.value === "") {
-        error.value = "E-mail și parolă sunt obligatorii."
-        return false
-    }
-    if (!email.value.includes("@")) {
-        error.value = "E-mail invalid."
-        return false
-    }
-    error.value = ""
-    return true
-}
-
 </script>
 
 <template>
-    <!-- <form @submit="login" class="w-full max-w-sm space-y-4 rounded-2xl bg-white p-8 shadow"> -->
-    <form v-if="!isAuthenticate" class="w-full max-w-sm space-y-4 rounded-2xl bg-white p-8 shadow">
-        <h1 class="text-2xl font-bold text-brand">
-            <i class="bi bi-check2-square"></i> {{ title }} <br />
-            <!-- <span class="text-sm font-normal text-slate-500">{{ message }}</span> -->
-        </h1>
-        <label class="block">
-            E-mail
-            <!-- <input type="email" @input="email = $event.target.value" class="mt-1 w-full rounded-lg border px-3 py-2" /> -->
-            <!-- <input type="email" @input="writeEmail($event)" class="mt-1 w-full rounded-lg border px-3 py-2" /> -->
-            <input type="email" v-model.trim="email" class="mt-1 w-full rounded-lg border px-3 py-2" />
-        </label>
-        <label class="block">
-            Parolă
-            <div class="relative mt-1">
-                <input :type="showPassword ? 'text' : 'password'" v-model="password"
-                    class="w-full rounded-lg border px-3 py-2 pr-10" />
-                <button type="button" class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400"
-                    @click="showPassword = !showPassword">
-                    <i :class="showPassword ? 'bi bi-eye' : 'bi bi-eye-slash'"></i>
+    <section class="welcome-scene" aria-labelledby="welcome-title">
+        <div class="welcome-card">
+            <h1 id="welcome-title">Bine ai venit!</h1>
+
+            <div class="role-options" role="group" aria-label="Alege categoria">
+                <button
+                    v-for="role in roles"
+                    :key="role.id"
+                    type="button"
+                    class="role-button"
+                    :class="{ 'role-button-selected': selectedRole === role.id }"
+                    :aria-pressed="selectedRole === role.id"
+                    @click="selectRole(role.id)"
+                >
+                    {{ role.label }}
                 </button>
             </div>
-        </label>
-        <!-- <button type="submit" class="w-full rounded-lg bg-brand py-2 font-semibold text-white"> -->
-        <p v-if="error" class="text-sm text-red-500">{{ error }}</p>
-        <button @click="login" :class="{ 'opacity-50': email === '' }"
-            class="w-full rounded-lg bg-brand py-2 font-semibold text-white">
-            Intră
-        </button>
-    </form>
+
+            <div class="divider" aria-hidden="true">Sau</div>
+
+            <button
+                type="button"
+                class="google-button"
+                disabled
+                aria-describedby="google-sign-in-note"
+            >
+                <span class="google-mark" aria-hidden="true">G</span>
+                Continuă cu Google
+            </button>
+            <span id="google-sign-in-note" class="visually-hidden">
+                Autentificarea Google nu este configurată.
+            </span>
+        </div>
+    </section>
 </template>
 
-<style scoped></style>
+<style scoped>
+.welcome-scene {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    place-items: center;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: #f4a754 url("/images/biserica-background.png") center / cover no-repeat;
+}
+
+.welcome-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(620px, 60vw, calc(100% - 36px));
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px 74px 38px;
+    border: 4px solid #c9a56d;
+    border-radius: 48px;
+    background: #fffaF2;
+    box-shadow: 0 12px 30px rgb(30 34 31 / 14%);
+}
+
+h1 {
+    margin: 0 0 20px;
+    color: #173942;
+    font-family: "Times New Roman", Times, serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.role-options {
+    display: grid;
+    gap: 9px;
+}
+
+.role-button,
+.google-button {
+    min-height: 64px;
+    border-radius: 16px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: clamp(18px, 2.4vw, 27px);
+    font-weight: 700;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease,
+        transform 150ms ease;
+}
+
+.role-button {
+    border-radius: 0;
+    border: 3px solid #ddcfbb;
+    background: #fff;
+    color: #292929;
+    cursor: pointer;
+}
+
+.role-button:hover {
+    border-color: #c9a56d;
+    transform: translateY(-1px);
+}
+
+.role-button:focus-visible,
+.google-button:focus-visible {
+    outline: 3px solid #58828b;
+    outline-offset: 3px;
+}
+
+.role-button-selected {
+    border-color: #173942;
+    background: #173942;
+    color: #fff;
+}
+
+.role-button-selected:hover {
+    border-color: #173942;
+}
+
+.divider {
+    margin: 11px 0 15px;
+    color: #718589;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.google-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 3px solid #aebfc0;
+    background: #fff;
+    color: #173942;
+    cursor: not-allowed;
+}
+
+.google-mark {
+    color: #4285f4;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+    .welcome-scene {
+        background-position: 67% center;
+    }
+
+    .welcome-card {
+        width: calc(100% - 32px);
+        padding: 24px 20px 30px;
+        border-width: 3px;
+        border-radius: 34px;
+    }
+
+    .role-button,
+    .google-button {
+        min-height: 58px;
+    }
+
+    .google-button {
+        border-radius: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .role-button,
+    .google-button {
+        transition: none;
+    }
+}
+</style>
