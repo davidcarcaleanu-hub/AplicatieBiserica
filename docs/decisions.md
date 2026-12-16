@@ -14,6 +14,18 @@ one that replaces them.
 
 ## Entries
 
+## 2026-12-16: Member header navigation row
+
+- Decision: At desktop widths of 1024 px and above, all six member-dashboard navigation buttons remain on one row.
+- Why: This follows the requested alignment and prevents “Contact” from wrapping; the cost is tighter spacing and smaller navigation text.
+- Rejected: Allowing “Contact” to wrap onto another row, because the user requested a single row.
+
+## 2026-12-16: Member button selected state
+
+- Decision: Member-dashboard buttons start unselected and retain a brown outlined selected state after click, moving selection to the most recently clicked button; “Vezi toate evenimentele” only selects and does not navigate.
+- Why: This mirrors the requested selected appearance of “Panou principal” and communicates which button was clicked; the cost is that selection is visual only where no action was specified.
+- Rejected: The previous transient hover/pressed color, because it disappears on release and does not show a persistent selection.
+
 ## 2026-12-16: Visitor button feedback
 
 - Decision: Acasă and Contact keep a persistent brown selected state, close any open dropdown without opening one, and Vezi programul gets hover and pressed feedback without navigation.

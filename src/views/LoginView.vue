@@ -17,6 +17,8 @@ function selectRole(roleId) {
 
     if (roleId === "visitor") {
         router.push("/visitor")
+    } else if (roleId === "member") {
+        router.push("/member-login")
     }
 }
 </script>

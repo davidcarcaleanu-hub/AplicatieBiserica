@@ -19,7 +19,7 @@ function deleteTask(id) {
 
 <template>
 
-    {{ index + 1 }}. 
+    {{ index + 1 }} 
     <input
         type="checkbox"
         v-model="task.done"

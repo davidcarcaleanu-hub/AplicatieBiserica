@@ -1,0 +1,55 @@
+export const memberDashboardContent = {
+    churchName: "NewlifeChurch",
+    navigation: ["Acasă", "Despre noi", "Program", "Evenimente", "Predici", "Contact"],
+    searchPlaceholder: "Caută...",
+    returnButton: "Inapoi la log-in",
+    member: {
+        name: "Andrei Popescu",
+        role: "Membru al bisericii",
+        navigation: [
+            { label: "Panou principal", icon: "bi-house-door" },
+            { label: "Evenimentele mele", icon: "bi-calendar-event" },
+            { label: "Resurse", icon: "bi-book" },
+            { label: "Grupuri și întâlniri", icon: "bi-people" },
+            { label: "Profilul meu", icon: "bi-person" },
+            { label: "Setări", icon: "bi-gear" },
+            { label: "Deconectare", icon: "bi-box-arrow-right" },
+        ],
+        quote: "„Căci unde sunt doi sau trei adunați în Numele Meu...”",
+        quoteReference: "Matei 18:20",
+    },
+    greeting: "Bine ai revenit, Andrei!",
+    welcomeMessage: "Suntem bucuroși să faci parte din familia NewlifeChurch.",
+    summaryCards: [
+        {
+            icon: "bi-calendar-event",
+            title: "Următorul eveniment",
+            description: "Conferința de tineret",
+            detail: "25 Mai 2025",
+        },
+        {
+            icon: "bi-book",
+            title: "Ultima predică",
+            description: "Credința care schimbă",
+        },
+        {
+            icon: "bi-people",
+            title: "Grupul tău",
+            description: "Studiu biblic – Joi, 19:00",
+        },
+        {
+            icon: "bi-geo-alt",
+            title: "Locația bisericii",
+            description: "Str. Speranței Nr. 12",
+        },
+    ],
+    eventsHeading: "Evenimente viitoare",
+    allEventsButton: "Vezi toate evenimentele →",
+    upcomingEvent: {
+        day: "25",
+        month: "MAI",
+        title: "Conferința de tineret",
+        time: "18:00 – 20:00",
+        location: "NewlifeChurch",
+    },
+}
