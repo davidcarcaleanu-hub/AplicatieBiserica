@@ -13,5 +13,9 @@ services:
       - .:/app
       # exclude
       - /app/.git/
+      - app_node_modules:/app/node_modules
     working_dir: /app
     user: 1000:1000
+
+volumes:
+  app_node_modules:
