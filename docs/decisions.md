@@ -14,6 +14,12 @@ one that replaces them.
 
 ## Entries
 
+## 2026-12-16: Pastor profile name
+
+- Decision: The pastor dashboard displays “Pop Daniel” as the fictional profile name instead of “Pastor Daniel”.
+- Why: The user requested a fictional name to replace “Pastor Daniel”; no material cost was identified.
+- Rejected: Keeping “Pastor Daniel”, because it did not meet the requested name replacement.
+
 ## 2026-12-16: Member header navigation row
 
 - Decision: At desktop widths of 1024 px and above, all six member-dashboard navigation buttons remain on one row.
