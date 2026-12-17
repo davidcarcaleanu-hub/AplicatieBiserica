@@ -4,7 +4,6 @@ import LogareMembru from "./views/LogareMembru.vue";
 import MembruView from "./views/MembruView.vue";
 import LogarePastor from "./views/LogarePastor.vue";
 import PastorView from "./views/PastorView.vue";
-import TaskView from "./views/TaskView.vue";
 import VizitatorView from "./views/VizitatorView.vue";
 
 const router = createRouter({
@@ -16,7 +15,6 @@ const router = createRouter({
     { path: "/pastor-login", component: LogarePastor },
     { path: "/pastor", component: PastorView },
     { path: "/visitor", component: VizitatorView },
-    { path: "/tasks", component: TaskView },
   ],
 });
 
