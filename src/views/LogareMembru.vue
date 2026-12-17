@@ -2,19 +2,26 @@
 import { ref } from "vue"
 import { useRouter } from "vue-router"
 
+// Gestionează redirecționarea după autentificare.
 const router = useRouter()
 
+// Păstrează datele demonstrative acceptate pentru autentificarea membrului.
 const CREDENTIALS = {
     email: "admin@emanuel.ro",
     password: "1234",
 }
 
+// Stochează valorile introduse de utilizator în formular.
 const email = ref("")
 const password = ref("")
+// Controlează dacă parola este afișată ca text sau mascată.
 const showPassword = ref(false)
+// Reține mesajul de eroare afișat utilizatorului.
 const error = ref("")
+// Reține notificarea afișată pentru resetarea parolei.
 const notice = ref("")
 
+// Validează datele introduse și autentifică un membru doar când acestea corespund datelor configurate.
 function login() {
     error.value = ""
     notice.value = ""
@@ -37,12 +44,14 @@ function login() {
     error.value = "E-mail sau parolă incorecte."
 }
 
+// Afișează un mesaj informativ atunci când utilizatorul cere resetarea parolei.
 function forgotPassword() {
     notice.value = "Resetarea parolei nu este configurată încă."
 }
 </script>
 
 <template>
+    <!-- Containerul principal al paginii de autentificare a membrului. -->
     <main
         class="fixed inset-0 grid min-h-screen min-h-[100svh] place-items-center overflow-auto bg-[#f4a754] bg-[url('/images/biserica-background.png')] bg-cover bg-center p-6 font-['Times_New_Roman',Times,serif] font-bold text-[#173942] max-[480px]:bg-[67%_center] max-[480px]:p-4"
     >

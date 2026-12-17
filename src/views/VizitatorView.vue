@@ -3,10 +3,14 @@ import { ref } from "vue"
 import { useRouter } from "vue-router"
 import { visitorPageContent } from "../content/visitorPage.js"
 
+// Gestionează revenirea vizitatorului la pagina de alegere a rolului.
 const router = useRouter()
+// Reține meniul derulant deschis în prezent.
 const openMenu = ref(null)
+// Reține elementul de navigare selectat momentan.
 const selectedNavigationId = ref("home")
 
+// Selectează elementul de navigare activ și deschide sau închide meniul său derulant.
 function selectNavigationItem(item) {
     selectedNavigationId.value = item.id
 
@@ -18,12 +22,14 @@ function selectNavigationItem(item) {
     openMenu.value = openMenu.value === item.id ? null : item.id
 }
 
+// Trimite vizitatorul înapoi la pagina de alegere a rolului.
 function returnToWelcome() {
     router.push("/")
 }
 </script>
 
 <template>
+    <!-- Pagina vizitatorului, inclusiv antet, conținut principal și informații comunitare. -->
     <section class="visitor-page" aria-labelledby="visitor-heading">
         <header class="site-header">
             <div class="brand">{{ visitorPageContent.churchName }}</div>

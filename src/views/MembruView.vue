@@ -3,13 +3,17 @@ import { ref } from "vue"
 import { useRouter } from "vue-router"
 import { memberDashboardContent as content } from "../content/memberDashboard.js"
 
+// Gestionează revenirea membrului la pagina de bun venit.
 const router = useRouter()
+// Reține butonul selectat pentru evidențierea activității în interfață.
 const selectedButtonId = ref("")
 
+// Marchează butonul selectat în panoul membrului pentru a reflecta starea vizuală activă.
 function selectButton(buttonId) {
     selectedButtonId.value = buttonId
 }
 
+// Marchează revenirea la pagina principală și navighează utilizatorul către ecranul de bun venit.
 function returnToWelcome() {
     selectButton("return-to-login")
     router.push("/")
@@ -17,6 +21,7 @@ function returnToWelcome() {
 </script>
 
 <template>
+    <!-- Structura principală a dashboardului membrului. -->
     <main
         class="min-h-screen bg-[#fffdf9] p-2 font-['Times_New_Roman',Times,serif] font-bold text-[#173942] sm:p-4"
     >

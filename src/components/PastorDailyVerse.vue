@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from "vue"
 
+// Primește conținutul afișat, versetele și notificările disponibile pentru componentă.
 const props = defineProps({
     heading: {
         type: String,
@@ -12,8 +13,10 @@ const props = defineProps({
     },
 })
 
+// Declarați evenimentele pe care această componentă le poate transmite către dashboard.
 const emit = defineEmits(["add", "update", "delete"])
 
+// Calculează data curentă în formatul folosit de câmpurile și listele de versete.
 function todayDate() {
     const today = new Date()
     const year = today.getFullYear()
@@ -22,19 +25,27 @@ function todayDate() {
     return `${year}-${month}-${day}`
 }
 
+// Creează un obiect gol folosit pentru câmpurile formularului de verset.
 function emptyDraft() {
     return { text: "", reference: "" }
 }
 
+// Păstrează data aleasă de utilizator.
 const selectedDate = ref(todayDate())
+// Controlează vizibilitatea formularului de verset.
 const formOpen = ref(false)
+// Reține versetul aflat în editare.
 const editingId = ref("")
+// Păstrează valorile introduse în formular.
 const draft = ref(emptyDraft())
+// Reține eroarea de validare afișată utilizatorului.
 const formError = ref("")
+// Construiește referința reactivă către versetul corespunzător datei selectate.
 const currentVerse = computed(() =>
     props.verses.find((verse) => verse.date === selectedDate.value),
 )
 
+// Resetează formularul atunci când utilizatorul schimbă data versetului.
 watch(selectedDate, () => {
     formOpen.value = false
     editingId.value = ""
@@ -42,6 +53,7 @@ watch(selectedDate, () => {
     formError.value = ""
 })
 
+// Pregătește formularul pentru adăugarea unui verset nou.
 function startAdd() {
     editingId.value = ""
     draft.value = emptyDraft()
@@ -49,6 +61,7 @@ function startAdd() {
     formOpen.value = true
 }
 
+// Încarcă versetul pentru data selectată în formular pentru editare.
 function startEdit() {
     if (!currentVerse.value) return
     editingId.value = currentVerse.value.id
@@ -60,6 +73,7 @@ function startEdit() {
     formOpen.value = true
 }
 
+// Validează versetul și emite adăugarea sau actualizarea lui.
 function saveVerse() {
     if (!selectedDate.value) {
         formError.value = "Selectează data versetului."
@@ -87,6 +101,7 @@ function saveVerse() {
     formError.value = ""
 }
 
+// Închide formularul și resetează toate valorile temporare.
 function cancelForm() {
     formOpen.value = false
     editingId.value = ""
@@ -96,6 +111,7 @@ function cancelForm() {
 </script>
 
 <template>
+    <!-- Secțiunea de gestionare a versetului zilnic. -->
     <section
         class="flex min-w-0 flex-col rounded-[25px] border-2 border-[#eee4d8] bg-[#f8eee2] p-4 sm:p-5"
         aria-labelledby="pastor-daily-verse-heading"

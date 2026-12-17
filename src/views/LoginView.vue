@@ -2,16 +2,20 @@
 import { ref } from "vue"
 import { useRouter } from "vue-router"
 
+// Gestionează navigarea către pagina corespunzătoare rolului ales.
 const router = useRouter()
 
+// Definește rolurile disponibile în ecranul de bun venit.
 const roles = [
     { id: "visitor", label: "Vizitator" },
     { id: "member", label: "Membru" },
     { id: "leadership", label: "Echipa de conducere" },
 ]
 
+// Păstrează rolul selectat momentan de utilizator.
 const selectedRole = ref("visitor")
 
+// Memorizează rolul ales și redirecționează utilizatorul către pagina corespunzătoare.
 function selectRole(roleId) {
     selectedRole.value = roleId
 
@@ -26,10 +30,13 @@ function selectRole(roleId) {
 </script>
 
 <template>
+    <!-- Scena principală cu fundal și cardul de alegere a rolului. -->
     <section class="welcome-scene" aria-labelledby="welcome-title">
+        <!-- Cardul central care grupează toate opțiunile de autentificare. -->
         <div class="welcome-card">
             <h1 id="welcome-title">Bine ai venit!</h1>
 
+            <!-- Grupul de opțiuni permite alegerea rolului utilizatorului. -->
             <div class="role-options" role="group" aria-label="Alege categoria">
                 <button
                     v-for="role in roles"
@@ -44,6 +51,7 @@ function selectRole(roleId) {
                 </button>
             </div>
 
+            <!-- Separatorul separă opțiunile de rol de autentificarea Google. -->
             <div class="divider" aria-hidden="true">Sau</div>
 
             <button

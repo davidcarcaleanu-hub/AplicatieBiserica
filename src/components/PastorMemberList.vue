@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from "vue"
 
+// Primește titlul, membrii și elementul selectat din dashboard.
 const props = defineProps({
     heading: {
         type: String,
@@ -16,24 +17,31 @@ const props = defineProps({
     },
 })
 
+// Declara operațiile de adăugare, editare, ștergere și selectare ale membrilor.
 const emit = defineEmits(["add", "update", "delete", "select"])
 
+// Controlează vizibilitatea formularului de membru.
 const formOpen = ref(false)
+// Reține identificatorul membrului aflat în editare.
 const editingId = ref("")
+// Păstrează numele introdus în formular.
 const draftName = ref("")
 
+// Pregătește formularul pentru adăugarea unui membru nou.
 function startAdd() {
     editingId.value = ""
     draftName.value = ""
     formOpen.value = true
 }
 
+// Încarcă numele membrului selectat în formular pentru editare.
 function startEdit(member) {
     editingId.value = member.id
     draftName.value = member.name
     formOpen.value = true
 }
 
+// Validează numele și emite adăugarea sau actualizarea membrului.
 function saveMember() {
     const name = draftName.value.trim()
     if (!name) return
@@ -51,6 +59,7 @@ function saveMember() {
 </script>
 
 <template>
+    <!-- Secțiunea pentru afișarea și gestionarea membrilor. -->
     <section
         class="flex min-w-0 flex-col rounded-[25px] border-2 border-[#eee4d8] bg-[#fffdfa] p-3 sm:p-4"
         aria-labelledby="pastor-members-heading"

@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from "vue"
 
+// Primește titlul, evenimentele și elementul selectat din dashboard.
 const props = defineProps({
     heading: {
         type: String,
@@ -16,22 +17,29 @@ const props = defineProps({
     },
 })
 
+// Declara operațiile de adăugare, editare, ștergere și selectare ale evenimentelor.
 const emit = defineEmits(["add", "update", "delete", "select"])
 
+// Controlează vizibilitatea formularului de eveniment.
 const formOpen = ref(false)
+// Reține identificatorul evenimentului aflat în editare.
 const editingId = ref("")
+// Păstrează valorile introduse în formularul evenimentului.
 const draft = ref(emptyEvent())
 
+// Creează un obiect gol folosit pentru inițializarea formularului de eveniment.
 function emptyEvent() {
     return { title: "", day: "", month: "", time: "", location: "" }
 }
 
+// Pregătește formularul pentru adăugarea unui eveniment nou.
 function startAdd() {
     editingId.value = ""
     draft.value = emptyEvent()
     formOpen.value = true
 }
 
+// Încarcă datele evenimentului selectat în formular pentru editare.
 function startEdit(event) {
     editingId.value = event.id
     draft.value = {
@@ -44,6 +52,7 @@ function startEdit(event) {
     formOpen.value = true
 }
 
+// Emite adăugarea sau actualizarea evenimentului și închide formularul după salvare.
 function saveEvent() {
     if (editingId.value) {
         emit("update", { id: editingId.value, changes: { ...draft.value } })
@@ -58,6 +67,7 @@ function saveEvent() {
 </script>
 
 <template>
+    <!-- Secțiunea pentru afișarea și gestionarea evenimentelor. -->
     <section
         class="flex min-w-0 flex-col rounded-[25px] border-2 border-[#eee4d8] bg-[#fffdfa] p-3 sm:p-4"
         aria-labelledby="pastor-events-heading"

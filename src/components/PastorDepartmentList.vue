@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from "vue"
 
+// Primește titlul, departamentele și elementul selectat din dashboard.
 const props = defineProps({
     heading: {
         type: String,
@@ -16,24 +17,31 @@ const props = defineProps({
     },
 })
 
+// Declara operațiile de adăugare, editare, ștergere și selectare ale departamentelor.
 const emit = defineEmits(["add", "update", "delete", "select"])
 
+// Controlează vizibilitatea formularului de departament.
 const formOpen = ref(false)
+// Reține identificatorul departamentului aflat în editare.
 const editingId = ref("")
+// Păstrează numele introdus în formular.
 const draftName = ref("")
 
+// Pregătește formularul pentru adăugarea unui departament nou.
 function startAdd() {
     editingId.value = ""
     draftName.value = ""
     formOpen.value = true
 }
 
+// Încarcă numele departamentului selectat în formular pentru editare.
 function startEdit(department) {
     editingId.value = department.id
     draftName.value = department.name
     formOpen.value = true
 }
 
+// Validează numele și emite adăugarea sau actualizarea departamentului.
 function saveDepartment() {
     const name = draftName.value.trim()
     if (!name) return
@@ -51,6 +59,7 @@ function saveDepartment() {
 </script>
 
 <template>
+    <!-- Secțiunea pentru afișarea și gestionarea departamentelor. -->
     <section
         class="flex min-w-0 flex-col rounded-[25px] border-2 border-[#eee4d8] bg-[#fffdfa] p-3 sm:p-4"
         aria-labelledby="pastor-departments-heading"
@@ -92,7 +101,7 @@ function saveDepartment() {
 
         <ul class="mb-0 mt-0 grid gap-2 p-0">
             <li
-                v-for="department in props.departments"
+                v-for="department in props.departments" 
                 :key="department.id"
                 class="flex min-w-0 items-center gap-2 rounded-lg border border-transparent p-1"
                 :class="props.selectedId === department.id ? 'border-[#a87942] bg-[#f8eee2]' : ''"

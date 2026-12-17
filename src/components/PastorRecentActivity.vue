@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from "vue"
 
+// Primește titlul, activitățile, comenzile rapide și elementul selectat din dashboard.
 const props = defineProps({
     heading: {
         type: String,
@@ -20,28 +21,36 @@ const props = defineProps({
     },
 })
 
+// Declara operațiile de activitate și selectarea comenzilor rapide.
 const emit = defineEmits(["add", "update", "delete", "select", "select-view-all"])
 
+// Controlează vizibilitatea formularului de activitate.
 const formOpen = ref(false)
+// Reține identificatorul activității aflate în editare.
 const editingId = ref("")
+// Păstrează textul și timpul introduse în formular.
 const draft = ref(emptyActivity())
 
+// Creează un obiect gol folosit pentru inițializarea formularului de activitate.
 function emptyActivity() {
     return { text: "", time: "" }
 }
 
+// Pregătește formularul pentru adăugarea unei activități noi.
 function startAdd() {
     editingId.value = ""
     draft.value = emptyActivity()
     formOpen.value = true
 }
 
+// Încarcă datele unei activități existente în formular pentru a o putea edita.
 function startEdit(activity) {
     editingId.value = activity.id
     draft.value = { text: activity.text, time: activity.time }
     formOpen.value = true
 }
 
+// Emite adăugarea sau actualizarea activității și închide formularul după salvare.
 function saveActivity() {
     if (editingId.value) {
         emit("update", { id: editingId.value, changes: { ...draft.value } })
@@ -56,6 +65,7 @@ function saveActivity() {
 </script>
 
 <template>
+    <!-- Secțiunea pentru activitățile recente și comenzile rapide. -->
     <section
         class="flex min-w-0 flex-col rounded-[25px] border-2 border-[#eee4d8] bg-[#fffdfa] p-3 sm:p-4"
         aria-labelledby="pastor-activity-heading"

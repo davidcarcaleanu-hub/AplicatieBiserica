@@ -8,11 +8,16 @@ import PastorEventList from "../components/PastorEventList.vue"
 import PastorMemberList from "../components/PastorMemberList.vue"
 import PastorRecentActivity from "../components/PastorRecentActivity.vue"
 
+// Gestionează revenirea pastorului la pagina de bun venit.
 const router = useRouter()
+// Reține elementul selectat pentru evidențierea activității în interfață.
 const selectedButtonId = ref("")
+// Identifică cheia folosită pentru păstrarea listelor în localStorage.
 const storageKey = "pastor-dashboard-lists"
+// Reține mesajul afișat când citirea sau salvarea datelor locale eșuează.
 const storageError = ref("")
 
+// Construiește lista inițială a conținutului dashboardului din datele configurate.
 function initialLists() {
     return {
         events: content.events.map((event) => ({ ...event })),
@@ -23,6 +28,7 @@ function initialLists() {
     }
 }
 
+// Verifică că o listă conține elemente cu identificatori și câmpuri de tip text valide.
 function isValidList(items, fields) {
     return (
         Array.isArray(items) &&
@@ -31,15 +37,16 @@ function isValidList(items, fields) {
                 item &&
                 typeof item === "object" &&
                 typeof item.id === "string" &&
-                fields.every((field) => typeof item[field] === "string"),
+                fields.every((field) => typeof item[field] === "string"), //Expresia fields.every((field) => typeof item[field] === "string") verifică dacă toate proprietățile specificate în lista fields există în obiectul item și au valoarea de tip text (string).
         )
     )
 }
 
-function isValidSavedLists(value) {
-    return (
+// Validează întreaga structură citită din localStorage înainte de folosirea ei în interfață.
+function isValidSavedLists(value) {// Verifică dacă obiectul value este valid și conține listele necesare cu câmpurile corespunzătoare.
+    return (  //
         value &&
-        typeof value === "object" &&
+        typeof value === "object" && //
         isValidList(value.events, ["day", "month", "title", "time", "location"]) &&
         isValidList(value.activities, ["text", "time"]) &&
         isValidList(value.members, ["name"]) &&
@@ -48,20 +55,22 @@ function isValidSavedLists(value) {
     )
 }
 
+// Verifică că versetele zilnice au câmpuri valide, date corecte și identificatori unici pe dată.
 function isValidDailyVerses(verses) {
     return (
         isValidList(verses, ["date", "text", "reference"]) &&
-        verses.every((verse) => /^\d{4}-\d{2}-\d{2}$/.test(verse.date)) &&
+        verses.every((verse) => /^\d{4}-\d{2}-\d{2}$/.test(verse.date)) && //
         new Set(verses.map((verse) => verse.date)).size === verses.length
     )
 }
 
+// Încarcă listele salvate, iar în caz de eroare păstrează datele inițiale și semnalează problema.
 function loadLists() {
     try {
-        const savedLists = window.localStorage.getItem(storageKey)
+        const savedLists = window.localStorage.getItem(storageKey) //
         if (savedLists === null) return initialLists()
 
-        const parsedLists = JSON.parse(savedLists)
+        const parsedLists = JSON.parse(savedLists) //
         if (!isValidSavedLists(parsedLists)) {
             throw new Error("Structura listelor salvate este invalidă.")
         }
@@ -79,8 +88,10 @@ function loadLists() {
     }
 }
 
+// Conține listele folosite de dashboard și redate în componentele copil.
 const lists = ref(loadLists())
 
+// Salvează automat modificările listelor în localStorage după fiecare actualizare reactivă.
 watch(
     lists,
     (value) => {
@@ -96,10 +107,12 @@ watch(
     { deep: true },
 )
 
+// Marchează butonul selectat în panoul pastorului pentru a reflecta starea vizuală activă.
 function selectButton(buttonId) {
     selectedButtonId.value = buttonId
 }
 
+// Adaugă un element nou într-o listă și îi generează un identificator unic.
 function addListItem(listName, item) {
     if (!lists.value) return
     lists.value[listName].push({
@@ -108,6 +121,7 @@ function addListItem(listName, item) {
     })
 }
 
+// Actualizează elementul căutat dintr-o listă, păstrându-i identificatorul existent.
 function updateListItem(listName, { id, changes }) {
     if (!lists.value) return
     lists.value[listName] = lists.value[listName].map((item) =>
@@ -115,11 +129,13 @@ function updateListItem(listName, { id, changes }) {
     )
 }
 
+// Elimină dintr-o listă elementul care are identificatorul primit.
 function deleteListItem(listName, id) {
     if (!lists.value) return
     lists.value[listName] = lists.value[listName].filter((item) => item.id !== id)
 }
 
+// Adaugă versetul pentru o dată sau îl actualizează dacă pentru acea dată există deja unul.
 function addDailyVerse(verse) {
     if (!lists.value) return
 
@@ -138,6 +154,7 @@ function addDailyVerse(verse) {
     })
 }
 
+// Marchează revenirea la pagina principală și navighează utilizatorul către ecranul de bun venit.
 function returnToWelcome() {
     selectButton("return-to-login")
     router.push("/")
@@ -145,6 +162,7 @@ function returnToWelcome() {
 </script>
 
 <template>
+    <!-- Structura principală a dashboardului pastorului. -->
     <main
         class="min-h-screen bg-[#fffdf9] p-2 font-['Times_New_Roman',Times,serif] font-bold text-[#173942] sm:p-4"
     >
